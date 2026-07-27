@@ -1,10 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Square, SquareReveal } from "./Square";
-import { SpacePlate } from "./SpacePlate";
 import { fadeUp, viewportOnce } from "../lib/motion";
 
-const PLATES = ["Light.", "Silence.", "Material.", "Detail."];
+const PLATES = [
+  { img: "/images/lounge-1.jpeg", cap: "The Boardroom." },
+  { img: "/images/lounge-2.jpeg", cap: "The Lounge." },
+  { img: "/images/lounge-3.jpeg", cap: "Detail." },
+  { img: "/images/brand-collage.jpeg", cap: "Identity." },
+];
 
 export function Environment() {
   return (
@@ -25,9 +29,9 @@ export function Environment() {
         </motion.div>
 
         <div className="env-grid">
-          {PLATES.map((cap, i) => (
-            <SquareReveal key={cap} delay={i * 0.1} className={`env-plate env-${i}`}>
-              <SpacePlate variant={i} />
+          {PLATES.map((p, i) => (
+            <SquareReveal key={p.cap} delay={i * 0.1} className={`env-plate env-${i}`}>
+              <img src={p.img} alt={p.cap} loading="lazy" />
               <motion.span
                 className="env-cap"
                 initial={{ opacity: 0, y: 8 }}
@@ -35,7 +39,7 @@ export function Environment() {
                 viewport={viewportOnce}
                 transition={{ duration: 0.6, delay: 0.5 + i * 0.1 }}
               >
-                {cap}
+                {p.cap}
               </motion.span>
             </SquareReveal>
           ))}

@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Square } from "./Square";
 import { fadeUpSoft, viewportOnce } from "../lib/motion";
 
 export function Footer() {
@@ -13,11 +12,24 @@ export function Footer() {
       variants={fadeUpSoft}
     >
       <div className="container footer-inner">
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Square size={11} filled />
-          <span style={{ letterSpacing: "0.1em", textTransform: "uppercase", fontSize: 13 }}>Blank Space</span>
-        </div>
-        <span className="micro">&copy; 2026 Blank Space. A room for whatever comes next.</span>
+        <a href="#top" data-cursor-hover>
+          <img src="/logo/logo-white.svg" alt="Blank Space" className="footer-logo" />
+        </a>
+
+        <nav className="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#ecosystem">Ecosystem</a>
+          <a href="#contact">Contact</a>
+          <a href="https://www.instagram.com/blank_spacein/" target="_blank" rel="noreferrer">
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61592131216993" target="_blank" rel="noreferrer">
+            Facebook
+          </a>
+        </nav>
+
+        <span className="micro">&copy; 2026 Blank Space. Work. Meet. Build. Grow.</span>
       </div>
     </motion.footer>
   );

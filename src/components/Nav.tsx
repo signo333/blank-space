@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Square } from "./Square";
 import { EASE, staggerContainer, staggerItem } from "../lib/motion";
 
 const LINKS = [
-  { label: "Philosophy", href: "#philosophy" },
-  { label: "Experiences", href: "#experiences" },
-  { label: "Why Us", href: "#why-us" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Ecosystem", href: "#ecosystem" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -18,12 +17,11 @@ export function Nav() {
       initial={{ y: -30, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, ease: EASE, delay: 0.2 }}
-      style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, padding: "26px 6vw" }}
+      style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, padding: "22px 6vw" }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <a href="#top" style={{ display: "flex", alignItems: "center", gap: 10 }} data-cursor-hover>
-          <Square size={12} filled />
-          <span style={{ fontSize: 14, letterSpacing: "0.14em", textTransform: "uppercase" }}>Blank Space</span>
+        <a href="#top" data-cursor-hover>
+          <img src="/logo/logo-white.svg" alt="Blank Space" className="nav-logo" />
         </a>
 
         <nav style={{ display: "flex", alignItems: "center", gap: 36 }} className="nav-links">
@@ -33,12 +31,13 @@ export function Nav() {
             </a>
           ))}
           <a href="#contact" data-cursor-hover className="nav-cta">
-            Enquire
+            Contact Us
           </a>
         </nav>
 
         <button className="nav-burger" onClick={() => setOpen(!open)} aria-label="Menu" data-cursor-hover>
-          <Square size={10} />
+          <div style={{ width: 22, height: 1, background: "var(--text)", marginBottom: 6 }} />
+          <div style={{ width: 22, height: 1, background: "var(--text)" }} />
         </button>
       </div>
 

@@ -41,12 +41,12 @@ export function Cursor() {
         pointerEvents: "none",
         translateX: "-50%",
         translateY: "-50%",
-        border: "1px solid var(--gold)",
+        border: "1px solid var(--accent)",
       }}
       animate={{
         width: hovering ? 46 : 16,
         height: hovering ? 46 : 16,
-        backgroundColor: hovering ? "rgba(201,162,39,0.08)" : "rgba(201,162,39,0)",
+        backgroundColor: hovering ? "rgba(245,245,244,0.08)" : "rgba(245,245,244,0)",
       }}
       transition={{ type: "spring", stiffness: 300, damping: 26 }}
     />

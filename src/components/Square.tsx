@@ -18,8 +18,8 @@ export function Square({ size = 14, filled = false, style = {}, className = "" }
         display: "inline-block",
         width: size,
         height: size,
-        background: filled ? "var(--gold)" : "transparent",
-        border: filled ? "none" : "1px solid var(--gold)",
+        background: filled ? "var(--accent)" : "transparent",
+        border: filled ? "none" : "1px solid var(--accent)",
         transition: "background .5s var(--ease), border-color .5s var(--ease)",
         ...style,
       }}

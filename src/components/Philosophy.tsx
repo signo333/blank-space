@@ -1,63 +1,32 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Square } from "./Square";
-import { staggerContainer, staggerItem, viewportOnce } from "../lib/motion";
-
-const ITEMS = [
-  {
-    t: "Space for Ideas.",
-    d: "Before a business has a name, it needs a room where a thought is allowed to stay unfinished.",
-  },
-  {
-    t: "Space for Business.",
-    d: "Desks, rooms and quiet corners that get out of the way of the work you came to do.",
-  },
-  {
-    t: "Space for Growth.",
-    d: "A membership that expands with you — from one seat to a floor, without ever changing address.",
-  },
-];
+import { EASE, viewportOnce } from "../lib/motion";
 
 export function Philosophy() {
   return (
-    <section id="philosophy" className="section">
+    <section id="philosophy" className="section philosophy-editorial" style={{ background: "var(--bg-alt)" }}>
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={viewportOnce}
           transition={{ duration: 0.8 }}
-          className="eyebrow"
-          style={{ marginBottom: 20 }}
+          style={{ display: "flex", justifyContent: "center", marginBottom: 30 }}
         >
-          <Square size={7} filled />
-          Philosophy
+          <Square size={12} filled />
         </motion.div>
 
-        <motion.div
-          className="philosophy-grid"
-          variants={staggerContainer(0.16)}
-          initial="hidden"
-          whileInView="show"
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportOnce}
+          transition={{ duration: 1.1, ease: EASE }}
         >
-          {ITEMS.map((it) => (
-            <motion.div key={it.t} variants={staggerItem} className="philosophy-item">
-              <motion.span
-                className="philosophy-mark"
-                style={{ display: "block", marginBottom: 24 }}
-                initial={{ scale: 0, rotate: -20 }}
-                whileInView={{ scale: 1, rotate: 0 }}
-                viewport={viewportOnce}
-                transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.1 }}
-              >
-                <Square size={11} />
-              </motion.span>
-              <h3>{it.t}</h3>
-              <p>{it.d}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+          Business is not just about working harder.
+          <br />
+          <em>It's about building smarter.</em>
+        </motion.h2>
       </div>
     </section>
   );

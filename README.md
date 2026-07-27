@@ -1,8 +1,8 @@
-# Blank Space
+# Blank Space — Business Lounge | Creative Business Ecosystem
 
-"Where Ideas Find Their Space." — brand site for Blank Space, built with
-React, TypeScript, Tailwind CSS and Framer Motion, with Lenis for smooth
-inertia scrolling.
+Version 2.0 of the Blank Space marketing site. Built with React, TypeScript,
+Tailwind CSS and Framer Motion, with Lenis for smooth inertia scrolling.
+Strictly black / white / gray — no accent colors — per brand guidelines.
 
 ## Run locally
 
@@ -13,24 +13,30 @@ npm run dev
 
 Open the printed local URL (usually http://localhost:5173).
 
+## Build
+
+```bash
+npm run build   # outputs to dist/
+npm run preview # preview the production build locally
+```
+
+## Deploy to Netlify
+
+**Option A — Netlify dashboard (drag & drop)**
+1. Run `npm run build` locally.
+2. Go to Netlify → **Add new site → Deploy manually** and drag in the `dist/` folder.
+
+**Option B — Netlify via Git**
+1. Push this project to a GitHub repo.
+2. Netlify → **Add new site → Import an existing project**.
+3. Build command: `npm run build` · Publish directory: `dist`
+4. Deploy.
+
 ## Deploy to Vercel
 
-**Option A — Vercel dashboard (no CLI needed)**
-1. Unzip this project.
-2. Push it to a new GitHub repository (or use Vercel's "Upload" flow if
-   your plan supports it).
-3. In Vercel: **Add New → Project → Import** your repository.
-4. Vercel auto-detects Vite. Leave the defaults:
-   - Build command: `npm run build`
-   - Output directory: `dist`
-5. Click **Deploy**.
-
-**Option B — Vercel CLI**
-```bash
-npm i -g vercel
-vercel        # first deploy, follow the prompts
-vercel --prod # promote to production
-```
+1. Push to GitHub, then Vercel → **Add New → Project → Import**.
+2. Vercel auto-detects Vite — build command `npm run build`, output `dist`.
+3. Deploy.
 
 No environment variables are required — the site is fully static.
 
@@ -38,22 +44,31 @@ No environment variables are required — the site is fully static.
 
 ```
 src/
-  components/   one file per section (Hero, Philosophy, Experiences, ...)
-  lib/motion.ts shared easing curve + reusable Framer Motion variants
-  index.css     design tokens (color, spacing) + base styles
-  App.tsx       page composition + Lenis smooth-scroll setup
-tailwind.config.js  brand color tokens (bg, gold, ink, ...)
-vercel.json         SPA build + rewrite config
+  components/    one file per section (Hero, About, VisionMission, Services,
+                  Ecosystem, Environment, WhyBlankSpace, WhoWeServe,
+                  CoreValues, Philosophy, Promise, FinalCTA, Contact, Footer)
+  lib/motion.ts  shared easing curve + reusable Framer Motion variants
+  index.css      design tokens (black/white/gray only) + all section styles
+  App.tsx        page composition + Lenis smooth-scroll setup
+public/
+  logo/          brand logo — SVG + PNG, black and white variants
+  images/        real Blank Space Business Lounge photography
+tailwind.config.js  grayscale color tokens (bg, accent, ink, ...)
+vercel.json          SPA rewrite config (also works for most static hosts)
 ```
 
 ## Design notes
 
+- **Color rule**: only pure black, pure white, and shades of gray — no
+  accent hues anywhere, including hover/focus states.
+- **Logo**: `public/logo/logo-white.svg` is used on the dark UI throughout
+  (nav, hero, footer). `logo-black.svg`/`.png` are included for any
+  light-background placements (e.g. print, business card mockups).
 - The square is the brand's recurring device: logo mark, scroll-reveal
-  frame, list markers. It is the one signature element everything else
-  stays quiet around.
-- "Environment Showcase" imagery is built from CSS/SVG compositions
-  rather than stock photography, so it stays in the brand's own visual
-  language. Swap in real interior photography inside
-  `src/components/SpacePlate.tsx` when available.
+  frame, list markers — the one signature element everything else stays
+  quiet around.
+- The Environment section and hero background use real interior
+  photography of the Hilite Mall lounge (`public/images/`), desaturated
+  to match the black/white/gray identity.
 - All motion shares one easing curve (`EASE` in `src/lib/motion.ts`) and
   respects `prefers-reduced-motion`.
