@@ -22,16 +22,46 @@ export function Contact() {
               you are.
             </h2>
             <p className="hero-sub" style={{ marginTop: 22 }}>
-              Tell us what the work needs. We'll tell you which room fits it.
+              Tell us what your business needs. We'll tell you which part of the ecosystem fits it.
             </p>
-            <div className="contact-info">
-              <div>
-                <span className="micro">Email</span>
-                <p>hello@blankspace.co</p>
+
+            <div style={{ marginTop: 46 }}>
+              <div className="contact-block">
+                <span className="micro">Phone</span>
+                <a href="tel:+919778726557">+91 97787 26557</a>
+                <a href="tel:+919745599464">+91 97455 99464</a>
+                <a href="tel:+919946494049">+91 99464 94049</a>
               </div>
-              <div>
-                <span className="micro">Visit</span>
-                <p>14 Marine Parade, Thiruvananthapuram</p>
+              <div className="contact-block">
+                <span className="micro">Website &amp; Email</span>
+                <a href="https://www.blnkspace.in" target="_blank" rel="noreferrer">www.blnkspace.in</a>
+                <a href="mailto:blnkspace.in@gmail.com">blnkspace.in@gmail.com</a>
+              </div>
+              <div className="contact-block">
+                <span className="micro">Address</span>
+                <p>
+                  Blank Space Business Lounge
+                  <br />
+                  Hilite Mall Calicut, Wayanad
+                  <br />
+                  Kerala – 673579, India
+                </p>
+              </div>
+              <div className="contact-block">
+                <span className="micro">Follow</span>
+                <div className="social-row">
+                  <a href="https://www.instagram.com/blank_spacein/" target="_blank" rel="noreferrer" data-cursor-hover>
+                    Instagram
+                  </a>
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61592131216993"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor-hover
+                  >
+                    Facebook
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -59,12 +89,12 @@ export function Contact() {
                 </motion.label>
                 <motion.label variants={staggerItem}>
                   What are you looking for?
-                  <textarea rows={3} placeholder="A desk, a room, a floor..." />
+                  <textarea rows={3} placeholder="Business lounge, consultancy, branding..." />
                 </motion.label>
                 <motion.button
                   variants={staggerItem}
                   type="submit"
-                  className="btn-gold"
+                  className="btn-solid"
                   data-cursor-hover
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}

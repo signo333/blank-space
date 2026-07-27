@@ -4,23 +4,24 @@ import { ArrowRight } from "lucide-react";
 import { Square } from "./Square";
 import { EASE } from "../lib/motion";
 
-const WORDS = ["Where", "Ideas", "Find", "Their", "Space."];
+const WORDS = ["Business", "Lounge."];
+const WORDS2 = ["Creative", "Business", "Ecosystem."];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
-  // Smoothed scroll-linked parallax so the hero drifts rather than jumps.
   const rawY = useTransform(scrollYProgress, [0, 1], [0, 140]);
   const y = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.4 });
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 90]);
 
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const smx = useSpring(mx, { stiffness: 80, damping: 20 });
   const smy = useSpring(my, { stiffness: 80, damping: 20 });
   const glow = useTransform([smx, smy], ([a, b]: number[]) =>
-    `radial-gradient(700px circle at ${a * 100}% ${b * 100}%, rgba(201,162,39,0.10), transparent 55%)`
+    `radial-gradient(700px circle at ${a * 100}% ${b * 100}%, rgba(245,245,244,0.06), transparent 55%)`
   );
 
   return (
@@ -40,6 +41,10 @@ export function Hero() {
         overflow: "hidden",
       }}
     >
+      <motion.div className="hero-bg" style={{ y: bgY }}>
+        <img src="/images/lounge-3.jpeg" alt="Blank Space Business Lounge interior" />
+      </motion.div>
+
       <motion.div style={{ position: "absolute", inset: "-10%", background: glow }} />
 
       <motion.div
@@ -58,14 +63,23 @@ export function Hero() {
       />
 
       <motion.div style={{ y, opacity }} className="container">
+        <motion.img
+          src="/logo/logo-white.svg"
+          alt="Blank Space"
+          className="hero-logo"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE }}
+        />
+
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE }}
           className="eyebrow"
-          style={{ marginBottom: 28 }}
+          style={{ marginBottom: 24 }}
         >
-          <Square size={7} filled /> A Workspace Built On Possibility
+          <Square size={7} filled /> Hilite Mall, Calicut · Kerala
         </motion.div>
 
         <h1 className="hero-h1">
@@ -81,42 +95,54 @@ export function Hero() {
               </motion.span>
             </span>
           ))}
+          <br />
+          {WORDS2.map((w, i) => (
+            <span key={w} style={{ display: "inline-block", overflow: "hidden", marginRight: "0.28em" }}>
+              <motion.span
+                style={{ display: "inline-block", color: "var(--text-faint)" }}
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, ease: EASE, delay: 0.4 + i * 0.09 }}
+              >
+                {w}
+              </motion.span>
+            </span>
+          ))}
         </h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.78 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.85 }}
           className="hero-sub"
         >
-          No script. No shape yet. Just a room, a table, and the room to think —
-          until what you bring to it gives the space its meaning.
+          Where ideas become businesses, businesses become brands, and brands become ecosystems.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.94 }}
-          style={{ display: "flex", gap: 28, alignItems: "center", marginTop: 40, flexWrap: "wrap" }}
+          transition={{ duration: 1, ease: EASE, delay: 1.0 }}
+          style={{ display: "flex", gap: 20, alignItems: "center", marginTop: 42, flexWrap: "wrap" }}
         >
           <motion.a
-            href="#contact"
-            className="btn-gold"
+            href="#ecosystem"
+            className="btn-solid"
             data-cursor-hover
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 400, damping: 24 }}
           >
-            Enquire About Membership <ArrowRight size={15} />
+            Explore Ecosystem <ArrowRight size={15} />
           </motion.a>
           <motion.a
-            href="#experiences"
+            href="#contact"
             className="btn-line"
             data-cursor-hover
             whileHover={{ x: 3 }}
             transition={{ type: "spring", stiffness: 400, damping: 24 }}
           >
-            See The Space
+            Contact Us
           </motion.a>
         </motion.div>
       </motion.div>
@@ -130,7 +156,7 @@ export function Hero() {
       >
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           <span className="micro">Scroll</span>
-          <span className="micro">01 / Empty by design</span>
+          <span className="micro">Work · Meet · Connect</span>
         </div>
       </motion.div>
     </section>
